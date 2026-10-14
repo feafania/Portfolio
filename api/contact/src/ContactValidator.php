@@ -44,13 +44,13 @@ final class ContactValidator
         if ($d['first-name'] === '') {
             $errors['first-name'] = 'Please enter your first name.';
         } elseif (mb_strlen($d['first-name']) > self::CONTACT_LIMITS['first-name']) {
-            $errors['first-name'] = 'First name must be 50 characters or fewer.';
+            $errors['first-name'] = 'First name must be '.self::CONTACT_LIMITS['first-name'].' characters or fewer.';
         }
 
         if ($d['last-name'] === '') {
             $errors['last-name'] = 'Please enter your last name.';
         } elseif (mb_strlen($d['last-name']) > self::CONTACT_LIMITS['last-name']) {
-            $errors['last-name'] = 'Last name must be 50 characters or fewer.';
+            $errors['last-name'] = 'Last name must be '.self::CONTACT_LIMITS['last-name'].' characters or fewer.';
         }
 
         if (
@@ -66,13 +66,13 @@ final class ContactValidator
         }
 
         if (mb_strlen($d['subject']) > self::CONTACT_LIMITS['subject']) {
-            $errors['subject'] = 'Subject must be 150 characters or fewer.';
+            $errors['subject'] = 'Subject must be '.self::CONTACT_LIMITS['subject'].' characters or fewer.';
         }
 
         if ($d['message'] === '') {
             $errors['message'] = 'Please enter a message.';
         } elseif (mb_strlen($d['message']) > self::CONTACT_LIMITS['message']) {
-            $errors['message'] = 'Message must be 2000 characters or fewer.';
+            $errors['message'] = 'Message must be '.self::CONTACT_LIMITS['message'].' characters or fewer.';
         }
 
         return $errors;
