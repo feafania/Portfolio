@@ -67,4 +67,33 @@ function saveEnquiry(PDO $pdo, array $data): void
 }
 CODE,
     ],
+    [
+        'title'         => 'Company controller: updating a company',
+        'filename'      => 'CompanyController.php',
+        'language'      => 'php',
+        'languageLabel' => 'PHP (Laravel)',
+        'what'          => 'Updates a company from validated form data. If a new logo is uploaded, the old file is deleted from storage and the new one is saved. If no file is sent, the current logo stays untouched.',
+        'why'           => 'The Form Request class handles validation before the controller runs, and safe()->except(\'logo\') keeps the file out of the mass-assigned data, so the logo column is only changed when a new file really arrives. Deleting the old file prevents orphaned images from piling up in storage, and route model binding loads the company automatically.',
+        'code'          => <<<'CODE'
+public function update(UpdateCompanyRequest $request, Company $company): RedirectResponse
+    {
+        $data = $request->safe()->except('logo');
+
+        if ($request->hasFile('logo')) {
+            if ($company->logo) {
+                Storage::disk('public')->delete($company->logo);
+            }
+
+            $data['logo'] = $request->file('logo')->store('logos', 'public');
+        }
+
+        $company->update($data);
+
+        return redirect()
+            ->route('companies.show', ['company' => $company, 'page' => $request->query('page', 1)])
+            ->with('status', 'Company updated.');
+
+     }
+CODE,
+    ],
 ];

@@ -4,7 +4,7 @@ return [
     [
         'title'       => 'Netmatters Homepage – PHP',
         'description' => 'A dynamic PHP version of the Netmatters homepage with reusable components, a MySQL database, server-side form validation and email notifications. The project combines PHP, MySQL, JavaScript and SCSS.',
-        'tech'        => ['HTML', 'PHP', 'MySQL', 'JavaScript', 'jQuery', 'SCSS'],
+        'tech'        => ['HTML', 'PHP', 'MariaDB', 'JavaScript', 'jQuery', 'SCSS'],
         'image'       => 'assets/images/netmatters-homepage.webp',
         'alt'         => 'Preview of Netmatters Homepage PHP project',
         'url'         => 'https://netmatters.tatsiana-kashko.netmatters-scs.co.uk/',
@@ -13,9 +13,14 @@ return [
     ],
 
     [
-        'title' => 'Project Two',
-        'image' => 'assets/images/placeholder2.webp',
-        'alt'   => 'Preview of Project Two',
+        'title'       => 'Company Management System – Laravel',
+        'description' => 'An admin panel built with Laravel for managing companies and employees. Features include administrator login, full CRUD with resource controllers, Form Request validation, logo uploads, pagination, a Bootstrap responsive interface.',
+        'tech'        => ['PHP', 'Laravel', 'MariaDB', 'Vite'],
+        'image'       => 'assets/images/laravel.webp',
+        'alt'         => 'Preview of Company Management System system admin panel built with Laravel',
+        'url'         => 'https://laravel.tatsiana-kashko.netmatters-scs.co.uk/',
+        'github'      => 'https://github.com/feafania/company-management-system',
+        'external'    => true,
     ],
 
     [
