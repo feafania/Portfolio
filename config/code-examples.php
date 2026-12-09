@@ -96,4 +96,43 @@ public function update(UpdateCompanyRequest $request, Company $company): Redirec
      }
 CODE,
     ],
+    [
+        'title'         => 'WordPress theme: Projects custom post type and taxonomy',
+        'filename'      => 'post-types.php',
+        'language'      => 'php',
+        'languageLabel' => 'PHP (WordPress)',
+        'what'          => 'Registers a custom post type called project and a hierarchical project-type taxonomy. Projects get their own admin menu, an archive at /projects/, clean URLs, featured images, excerpts and custom fields, and can be filtered by type such as Web, App or E-commerce.',
+        'why'           => 'A portfolio item is not a blog post or a page, so a custom post type keeps projects separate from normal content and lets the theme use dedicated templates (archive-project.php and single-project.php). The taxonomy gives visitors filters without extra plugins, and show_in_rest makes the content available to the block editor and the REST API. Registering both on the init hook keeps the data model inside the theme, under version control.',
+        'code'          => <<<'CODE'
+function pixelcraft_register_project_cpt() {
+    register_post_type(
+        'project',
+        array(
+            'labels'       => array(
+                'name'          => __( 'Projects', 'pixelcraft' ),
+                'singular_name' => __( 'Project', 'pixelcraft' ),
+            ),
+            'public'       => true,
+            'has_archive'  => 'projects',
+            'rewrite'      => array( 'slug' => 'projects', 'with_front' => false ),
+            'menu_icon'    => 'dashicons-portfolio',
+            'show_in_rest' => true,
+            'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
+        )
+    );
+
+    register_taxonomy(
+        'project-type',
+        'project',
+        array(
+            'hierarchical' => true,
+            'public'       => true,
+            'show_in_rest' => true,
+            'rewrite'      => array( 'slug' => 'project-type', 'with_front' => false ),
+        )
+    );
+}
+add_action( 'init', 'pixelcraft_register_project_cpt' );
+CODE,
+    ],
 ];

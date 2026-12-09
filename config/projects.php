@@ -24,9 +24,14 @@ return [
     ],
 
     [
-        'title' => 'Project Three',
-        'image' => 'assets/images/placeholder3.webp',
-        'alt'   => 'Preview of Project Three',
+        'title'       => 'Pixelcraft Studio – WordPress',
+        'description' => 'A business website built with a custom WordPress theme and Elementor. Features include a Projects custom post type, custom fields, a responsive contact form with reCAPTCHA v3, SEO optimisation with Rank Math, accessibility improvements and performance optimisation.',
+        'tech'        => ['PHP', 'WordPress', 'MariaDB', 'Elementor', 'JavaScript', 'CSS'],
+        'image'       => 'assets/images/wordpress.webp',
+        'alt'         => 'Preview of Pixelcraft Studio business website built with a custom WordPress theme',
+        'url'         => 'https://wordpress.tatsiana-kashko.netmatters-scs.co.uk/',
+        'github'      => 'https://github.com/feafania/wordpress-business-portfolio',
+        'external'    => true,
     ],
 
     [

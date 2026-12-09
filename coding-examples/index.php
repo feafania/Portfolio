@@ -74,11 +74,13 @@
        </article>
      <?php endforeach; ?>
 
-      <div class="coding-examples__placeholder">
+<!--
+     <div class="coding-examples__placeholder">
         <i class="fa-solid fa-code" aria-hidden="true"></i>
         <h2>More Coming Soon</h2>
         <p>This section will be expanded as I progress through the course.</p>
       </div>
+-->
 
     </div>
   </section>
