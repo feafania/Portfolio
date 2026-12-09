@@ -5,12 +5,13 @@
 .project-card {
     position: relative;
     overflow: visible;
+    cursor: pointer;
 
     &::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: rgba($color-dark, 0.35);
+        background: rgba($color-dark, 0.1);
         opacity: 0;
         transition: opacity .35s ease;
         pointer-events: none;
@@ -55,6 +56,49 @@
         font-weight: 600;
         color: $color-dark;
         margin: 0;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: .6rem;
+    }
+
+    .project-card__links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__description {
+        margin: 0;
+        font-size: .9rem;
+        line-height: 1.6;
+        color: $color-text-light;
+
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+    }
+
+    &__tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: .15rem .6rem;
+            font-size: .75rem;
+            font-weight: 600;
+            color: $color-primary;
+            background: rgba($color-primary, .08);
+            border-radius: 999px;
+        }
     }
 
 

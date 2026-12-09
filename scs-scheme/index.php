@@ -1,10 +1,16 @@
+<?php
+  require_once __DIR__ . '/../config/bootstrap.php';
+  $page = 'scs';
+?>
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
-  <title>SCS Scheme</title>
+  <meta name="description" content="Learn about Tatsiana Kashko's experience with the Scion Coalition Scheme and her journey into professional web development.">
+  <title>Scion Coalition Scheme – Tatsiana Kashko</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,70 +26,11 @@
 
 <body id="top">
 
-<input type="checkbox" id="menu-toggle" class="menu-checkbox" hidden>
-
-<label for="menu-toggle"
-       class="burger"
-       tabindex="0">
-  <span class="burger__line"></span>
-</label>
-
-<label for="menu-toggle" class="menu-overlay"></label>
-
-<aside class="side-menu">
-
-  <div class="side-menu__branding">
-    <a href="../"
-       class="side-menu__logo"
-       aria-label="Home">TK</a>
-  </div>
-
-  <nav class="main-nav">
-    <ul>
-      <li><a href="../about/">About Me</a></li>
-      <li><a href="../#portfolio">My Portfolio</a></li>
-      <li><a href="../coding-examples/">Coding Examples</a></li>
-      <li><a href="./" aria-current="page" class="active">SCS Scheme</a></li>
-      <li><a href="../#contact">Contact Me</a></li>
-    </ul>
-  </nav>
-
-  <div class="social-links">
-    <a href="https://www.linkedin.com/in/tatsiana-kashko/"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="LinkedIn">
-      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-    </a>
-
-    <a href="https://github.com/feafania"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="GitHub">
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
-    </a>
-
-    <a href="https://www.codewars.com/users/feafania"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Codewars">
-      <i class="fa-solid fa-code" aria-hidden="true"></i>
-    </a>
-  </div>
-
-</aside>
+<?php require __DIR__ . '/../includes/menu.php'; ?>
 
 <main class="content">
 
-  <section class="hero hero--page" aria-labelledby="scs-title">
-    <div class="hero__inner">
-      <h1 id="scs-title">SCS Scheme</h1>
-      <p>
-        An overview of the Scion Coalition Scheme and the learning
-        resources that support aspiring web developers.
-      </p>
-    </div>
-  </section>
+  <?php require __DIR__ . '/../includes/page-hero.php'; ?>
 
   <section class="scs">
     <div class="container">
@@ -104,7 +51,8 @@
     </div>
   </section>
 
-  <section class="scs__section">
+  <section class="scs__section" aria-labelledby="scs-resources-title">
+    <h2 id="scs-resources-title" class="scs__title">Learning resources</h2>
     <div class="container">
 
       <div class="scs__cards">
@@ -173,16 +121,11 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <a href="#top" class="back-to-top">
-      <span class="back-to-top__arrow scroll-arrow scroll-arrow--up" aria-hidden="true"></span>
-      <span>Back To Top</span>
-    </a>
-  </footer>
+  <?php require __DIR__ . '/../includes/footer.php'; ?>
 
 </main>
 
-<script src="../js/jquery-4.0.0.js"></script>
+<script src="../js/jquery-4.0.0.min.js"></script>
 <script type="module" src="../js/scs-scheme.js"></script>
 
 </body>
